@@ -1,13 +1,95 @@
 # BusinessOS
 
-> **🇧🇷 Aviso do INEMA: isto é uma base, não um sistema pronto.**
-> Este é um fork do projeto aberto [Miosa-osa/BusinessOS](https://github.com/Miosa-osa/BusinessOS), criado pela Miosa (licença Apache 2.0).
-> **O INEMA ainda não instalou nem testou.** O sistema vem vazio, e a instalação pede Node, Go, Elixir, PostgreSQL, Redis e Python.
-> Use como referência e ponto de partida. A única mudança em relação ao original é este aviso; o texto abaixo é da Miosa.
->
-> **🇺🇸 INEMA note:** this is a fork of Miosa's open-source project, shared as a starting point. INEMA has not installed or tested it yet. This notice is the only change from the original.
->
-> **🇪🇸 Aviso de INEMA:** este es un fork del proyecto abierto de Miosa, compartido como base. INEMA todavía no lo ha instalado ni probado. Este aviso es el único cambio respecto al original.
+[![BusinessOS: sua empresa numa tela só](guia/assets/banner.jpg)](https://inematds.github.io/BusinessOS/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+> **Aviso do INEMA: isto é uma base, não um sistema pronto.** Este é um fork do projeto aberto [Miosa-osa/BusinessOS](https://github.com/Miosa-osa/BusinessOS), criado pela Miosa (licença Apache 2.0). **O INEMA ainda não instalou nem testou.** Em relação ao original, só acrescentamos este bloco inicial, os READMEs em inglês e espanhol, a pasta `guia/` e a publicação dela.
+
+## O que é
+
+O BusinessOS é um programa aberto que junta clientes, projetos, tarefas e agentes de IA numa área de trabalho no seu computador. Serve para quem toca uma empresa e está cansado de procurar cada coisa num lugar. Ele vem vazio: a estrutura está lá, e você cadastra os dados e cria as janelas do seu negócio. Para instalar, é preciso ter prática com programação ou alguém técnico por perto. O INEMA ainda não testou: o que está escrito aqui vem da documentação e do código da Miosa.
+
+## 📖 Guia de uso
+
+Guia completo: **https://inematds.github.io/BusinessOS/guia/**
+
+## Peça para a sua IA fazer com você
+
+```
+Leia o repositório https://github.com/inematds/BusinessOS (README.md, AGENTS.md e docs/development/DEVELOPER_QUICKSTART.md). É uma base aberta da Miosa que o INEMA ainda não testou.
+1. Me explique em linguagem simples o que ela já traz, o que vem vazio e o que ela não faz.
+2. Me ajude a planejar um módulo só para a minha empresa. Uma pergunta por vez: que trabalho é, quem participa, o que fica guardado, quem decide e que ferramentas já uso. Depois escreva a ficha.
+3. Me diga se este computador tem o que a instalação pede e o que falta. Não instale nem mude nada antes do meu sim.
+4. Com o meu sim: baixe numa pasta de teste, siga a instalação do README e confira se tudo subiu. Se algo falhar, me mostre o erro real, sem dizer que funcionou.
+5. Confirme que a IA está configurada para rodar na minha máquina e me avise antes de usar qualquer serviço pago ou chave.
+Use só dados inventados. Não cadastre cliente de verdade.
+```
+
+## Quanto custa
+
+O guia e o programa são grátis. Com a IA na sua máquina, não há cobrança por uso, mas você precisa de um computador que aguente. Se escolher uma IA da internet, o serviço pode cobrar por uso: confira o preço no site oficial. O pedido pronto usa o seu plano do Claude ou do ChatGPT.
+
+- **🧠 IA por assinatura:** o Claude Code ou o Codex lê, explica e instala com o seu sim. Gasta o limite do seu plano.
+- **⚙️ Programa na sua máquina:** telas, registros, memória e, se você instalar o Ollama, a IA local.
+- **🔌 API de serviço (opcional):** Ollama Cloud, Anthropic ou Groq, com chave própria. Escolha em `AI_PROVIDER`, no arquivo `desktop/backend-go/.env`.
+
+## O que vem no kit
+
+Este kit serve para você montar o sistema da sua empresa, com pessoas e agentes de IA na mesma tela. Para isso, você recebe:
+
+**O programa da Miosa**
+
+- **Área de trabalho:** abre cada parte da empresa numa janela.
+- **Módulos:** 38 no código, 15 já ligados num espaço novo.
+- **Criador de módulos:** monta a janela que falta no seu negócio.
+- **Memória da empresa (`optimal-engine/`):** guarda o que se sabe, com a origem, para pessoas e agentes.
+- **Pessoas e papéis:** separa quem administra de quem só participa.
+
+**E o que vem junto**
+
+- **Instalador guiado (`make onboard`):** confere o que falta e prepara a primeira abertura.
+- **Instruções para agentes (`AGENTS.md`):** dizem à sua IA o que ler antes de mexer.
+- **Documentação e testes da Miosa:** em inglês, para quem vai alterar o código.
+- **Guia e pedido pronto:** feitos pelo INEMA, em português, inglês e espanhol.
+
+---
+
+## Instalação técnica
+
+Resumo da documentação da Miosa. **O INEMA não executou estes comandos.** As instruções originais são para macOS; o código tem ajustes para Linux.
+
+| Precisa ter | Versão pedida |
+|---|---|
+| Node.js | 22 ou mais nova |
+| pnpm | 9.15.4 |
+| Go | 1.26.2 |
+| PostgreSQL | 14 ou mais novo |
+| Redis | 7 ou mais novo |
+| Elixir e Mix | estável atual |
+| Python | 3 |
+
+A IA local usa o Ollama, instalado à parte. O instalador também pede `curl` e OpenSSL.
+
+**Qual IA está valendo.** O servidor lê `AI_PROVIDER` primeiro do ambiente e depois de `desktop/backend-go/.env`. O arquivo de exemplo traz `ollama_local`, e a instalação preserva a escolha de um `.env` que já exista. Se faltar nos dois lugares, o padrão é `ollama_cloud`. Em qualquer caso, provedor sem a chave correspondente volta para o Ollama local.
+
+## O processo, do início ao fim
+
+1. 🧠 Planeje um módulo só, com o pedido acima. Não precisa instalar nada.
+2. ⚙️ Baixe: `git clone https://github.com/inematds/BusinessOS.git && cd BusinessOS`
+3. ⚙️ Primeira instalação: `make onboard`
+4. ⚙️ Confira os serviços: `make dev-local-verify`
+5. 🧠 Abra `http://localhost:5273/register` e crie a conta local.
+6. 🧠 Confirme `AI_PROVIDER` em `desktop/backend-go/.env` antes de cadastrar alguém.
+7. ⚙️ No dia a dia: `make dev-local` para abrir e `make dev-local-stop` para parar.
+
+## Mais no INEMA.CLUB
+
+Guia: https://inematds.github.io/BusinessOS/guia/ · Portal: https://inema.club
+
+---
+
+# README original da Miosa (em inglês)
 
 **Give your business and its agents a place to work.**
 

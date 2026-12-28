@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusinessOS — sua empresa e os agentes de IA na mesma tela</title>
+<meta name="description" content="Clientes num lugar, tarefas em outro e a IA sem saber de nada? Conheça uma base aberta para juntar tudo na sua máquina. O INEMA ainda não testou.">
+<meta property="og:title" content="BusinessOS: sua empresa e os agentes de IA na mesma tela">
+<meta property="og:description" content="Uma base aberta para você montar o sistema da sua empresa. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/BusinessOS/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/BusinessOS/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/BusinessOS/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/BusinessOS/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+#importantes h2{margin-bottom:30px}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🗂️ BusinessOS</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#quem">Por onde começar</a><a href="#passos">Como fazer</a><a href="#jeitos">3 perguntas</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">BusinessOS</span> <span class="esp">base aberta para montar o sistema da sua empresa</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Sua empresa numa tela só.</span> <span class="l">A IA trabalha junto.</span> <span class="l">A base aberta é grátis.</span></span>
+</h1>
+<p class="lead">Hoje o cliente está numa planilha, a tarefa em outro lugar e a IA não sabe de nada disso. O BusinessOS é um programa aberto, da Miosa, que junta tudo numa área de trabalho no seu computador. Ele vem vazio, para você montar. O INEMA ainda não instalou nem testou: use como ponto de partida.</p>
+</div>
+<figure class="f2"><img alt="Banner do BusinessOS: a empresa e os agentes de IA na mesma tela" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#parte-1">Ver o que já vem pronto</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e de código aberto, com licença Apache 2.0.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roda no seu computador, com conta criada ali mesmo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>É uma base, não um sistema pronto. O INEMA ainda não testou.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Mesa de trabalho com vários painéis flutuando em volta de um computador" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para que serve este kit</p>
+<p class="frase"><strong>Você quer parar de procurar a sua empresa em dez lugares, e quer que a IA trabalhe sabendo quem é o cliente e o que falta fazer.</strong> Este kit gratuito traz três coisas:</p>
+<ul class="tres-j">
+<li>a área de trabalho: janelas como as do computador, cada uma com uma parte da empresa;</li>
+<li>a memória: um lugar onde as pessoas e os agentes consultam o que a empresa já sabe;</li>
+<li>o construtor: você cria as janelas que só o seu negócio tem.</li>
+</ul>
+<p class="mut">Agente de IA é um programa que recebe um pedido e faz o trabalho, em vez de só responder. O que está neste guia vem da documentação e do código da Miosa, lidos em 28/12/2026.</p>
+<p class="analogia"><b>Como no dia a dia:</b> é um prédio comercial recém-entregue. As salas, a luz e a portaria estão lá. Os móveis, as placas nas portas e quem trabalha em cada sala ficam por sua conta.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por onde começar</p>
+<h2>Escolha a frase que é a sua cara</h2>
+<p class="sub">São três perguntas. Comece pela sua, em qualquer ordem.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Caixas e pastas espalhadas sobre uma mesa escura" height="507" loading="lazy" src="assets/quem-1.jpg" width="760"><span class="mp-n">1 · O que vem</span><b>“Cada coisa da minha empresa está num lugar.”</b><span class="mp-d">Veja o que já vem pronto e o que vem vazio.</span></a>
+<a class="mp" href="#parte-2"><img alt="Peças de montar formando uma sala em miniatura" height="507" loading="lazy" src="assets/quem-2.jpg" width="760"><span class="mp-n">2 · O que você monta</span><b>“Nenhum sistema pronto serve para o meu negócio.”</b><span class="mp-d">Planeje a primeira janela só sua, antes de instalar.</span></a>
+<a class="mp" href="#parte-3"><img alt="Cofre aberto com uma luz azul saindo de dentro" height="507" loading="lazy" src="assets/quem-3.jpg" width="760"><span class="mp-n">3 · Onde ficam os dados</span><b>“Tenho medo de entregar meus clientes para uma IA.”</b><span class="mp-d">Descubra o que fica na sua máquina e o que sai dela.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="As peças do BusinessOS: janelas, clientes, tarefas, agentes, memória e módulos" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como fazer</p>
+<h2>Da ideia à primeira janela, em 4 passos</h2>
+<p class="sub">Os três primeiros não instalam nada. Se você parar ali, já terá um plano para a sua empresa.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Veja se a base combina com você</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Compara o que já vem pronto com o que a sua empresa usa hoje.</p></div>
+<p class="porque"><span>Por quê</span> A base vem vazia e pede trabalho. É melhor saber disso antes.</p>
+<a class="ir" href="#parte-1">Ver agora, na parte 1</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Planeje uma janela só</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Conta à IA uma parte da empresa que dá trabalho.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Transforma a conversa numa ficha: quem usa, o que guarda e quem decide.</p></div>
+<p class="porque"><span>Por quê</span> A documentação manda começar por um trabalho real, e não pela tela.</p>
+<a class="ir" href="#parte-2">Fazer agora, na parte 2</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Decida onde a IA vai rodar</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Escolhe entre a IA na sua máquina e a IA de um serviço na internet.</p></div>
+<p class="porque"><span>Por quê</span> É essa escolha que diz se o texto dos seus clientes sai do computador.</p>
+<a class="ir" href="#parte-3">Fazer agora, na parte 3</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Instale num computador de teste</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Confere o que falta, instala com o seu sim e mostra o que deu erro.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Cria um espaço vazio, sem cliente, tarefa ou mensagem de exemplo.</p></div>
+<p class="porque"><span>Por quê</span> O INEMA ainda não testou. Use dados inventados até confiar.</p>
+<a class="ir" href="#comecar">Copiar o pedido</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 3 perguntas</p>
+<h2>O que vem pronto, o que você monta e onde ficam os dados?</h2>
+<p class="sub">São as perguntas que você faria antes de alugar uma sala: o que já tem, o que falta e quem tem a chave.</p>
+<nav class="trilha" aria-label="As 3 perguntas"><a href="#parte-1">1. O que vem</a><a href="#parte-2">2. O que você monta</a><a href="#parte-3">3. Onde ficam os dados</a></nav>
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">O que já vem pronto?</h3>
+<p class="resposta">Vêm a área de trabalho, o cadastro de pessoas e <b>15 módulos ligados, todos vazios</b>. Módulo é uma janela que cuida de um assunto, como projetos ou agenda. A tela ao lado é da própria Miosa.</p>
+</div><figure><img alt="Tela do BusinessOS com ícones na área de trabalho e uma janela de terminal aberta. Imagem da Miosa." height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha uma peça e veja se ela vem pronta</h4>
+<div class="ops" data-grupo role="group" aria-label="Peça do sistema"><button type="button" data-ver="tela">A área de trabalho</button><button type="button" data-ver="mod">Projetos, tarefas e agenda</button><button type="button" data-ver="dados">Seus clientes</button><button type="button" data-ver="seu">A janela do seu negócio</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="tela"><h5>Vem pronta</h5><p>As janelas abrem, mudam de tamanho e ficam onde você deixou. Há também uma versão em três dimensões, que é opcional.</p></div>
+<div class="cx" data-caso="mod"><h5>Vêm ligados, sem nada dentro</h5><p>Os módulos de projetos, tarefas e agenda já aparecem num espaço novo. Você põe os primeiros registros.</p></div>
+<div class="cx" data-caso="dados"><h5>Não vêm</h5><p>O programa não traz empresa de exemplo, nem cliente fictício. Você começa do zero e cadastra os seus.</p></div>
+<div class="cx" data-caso="seu"><h5>É você quem define</h5><p>Se a janela ainda não existe, o programa avisa que aquela parte da empresa não foi definida e convida você a montar.</p></div>
+</div>
+</div>
+<!-- SEM-FAZER: esta parte é só para entender o que vem na base; nada a executar antes da instalação -->
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>A Marta tem uma loja e quer abrir o programa já vendo as vendas do mês. O que ela vai encontrar?</p>
+<div class="ops"><button type="button" data-q="Não. A documentação diz que o programa não traz registros de exemplo.">Uma loja de exemplo para copiar</button><button type="button" data-q="ok|Certo. A base vem vazia de propósito: os dados e o jeito de trabalhar são os da Marta.">Módulos vazios, para ela preencher</button><button type="button" data-q="Não. Nada é trazido sozinho: ela cadastra ou liga outro sistema depois.">As vendas dela, já importadas</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Quais são os 15 módulos ligados?</summary><p>Painel de comando, agentes, conversas, conhecimento, glossário, caixa de entrada, agenda, comunicação, relacionamentos, projetos, tarefas, ritmo, equipe, conexões e ajuda. Os nomes aparecem em inglês no programa.</p></details>
+<details><summary>E os outros?</summary><p>A lista do código tem 38. Entre os que não vêm ligados estão funil de vendas, propostas, campanhas, finanças e relatórios.</p></details>
+<details><summary>Cada pessoa vê tudo?</summary><p>Segundo a documentação, não. Há papéis de dono, administrador, gerente e membro, e cada espaço de trabalho fica separado dos outros.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> um caderno novo com as abas já coladas. As abas ajudam, mas as páginas estão em branco.</p>
+<p class="guarde"><span>Guarde isto</span> A estrutura vem pronta. O conteúdo é seu.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">Como ele vira o sistema da sua empresa?</h3>
+<p class="resposta">Você escolhe <b>um trabalho real</b> da empresa e cria um módulo para ele. A documentação pede cinco respostas antes da tela: o nome do trabalho, quem participa, o que se guarda, quais ferramentas já entram nele e o mínimo que a tela precisa ter.</p>
+</div><figure><img alt="Blocos de vidro se encaixando sobre uma base iluminada" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha um negócio e veja a primeira janela</h4>
+<div class="ops" data-grupo role="group" aria-label="Tipo de negócio"><button type="button" data-ver="cli">Clínica</button><button type="button" data-ver="ofi">Oficina</button><button type="button" data-ver="age">Agência</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="cli"><h5>Retorno de paciente</h5><p>Guarda o nome, a data do retorno e quem confirmou. O agente separa quem está atrasado. A recepção decide para quem ligar.</p></div>
+<div class="cx" data-caso="ofi"><h5>Orçamento parado</h5><p>Guarda o carro, o valor e o dia do envio. O agente escreve o lembrete. O dono aprova antes de mandar.</p></div>
+<div class="cx" data-caso="age"><h5>Aprovação de peça</h5><p>Guarda a peça, a versão e quem precisa aprovar. O agente resume os comentários. O cliente dá o sim.</p></div>
+</div>
+<p class="mut">São exemplos do INEMA para ajudar no planejamento. Não vêm no programa.</p>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Saia com a ficha da sua primeira janela, sem instalar nada</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>“Quero planejar um módulo para a minha empresa. Me faça uma pergunta por vez: que trabalho é, quem participa, o que precisa ficar guardado, quem decide e que ferramentas já uso.”</p></div><div><h5>Aparece</h5><p>Uma pergunta de cada vez. Responda com um caso que aconteceu nesta semana.</p></div><div><h5>Se der errado</h5><p>Se vierem dez perguntas juntas, diga: “uma por vez, por favor”.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Agora escreva uma ficha de uma página e me diga o que o agente pode fazer sozinho e o que precisa do meu sim.”</p></div><div><h5>Aparece</h5><p>A ficha do módulo. Guarde: ela serve para esta base ou para qualquer outra.</p></div><div><h5>Se der errado</h5><p>Se a ficha tentar resolver a empresa inteira, peça só o trabalho que mais atrasa.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>O Davi quer montar o financeiro, as vendas e o estoque de uma vez. Qual é o melhor começo?</p>
+<div class="ops"><button type="button" data-q="Assim ele demora a descobrir se a base serve. Um módulo primeiro.">Montar os três juntos, já que são ligados</button><button type="button" data-q="A tela vem por último. Antes é preciso saber quem usa e quem decide.">Desenhar as telas e depois pensar no uso</button><button type="button" data-q="ok|Certo. Um trabalho só mostra rápido se a base serve para ele.">Escolher o que mais atrasa e montar só esse</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Como fica uma ficha preenchida?</summary><p>Um exemplo nosso, de uma empresa de serviços. Trabalho: orçamento sem resposta. Quem participa: a dona e a atendente. O que se guarda: cliente, valor, data de envio e último contato. O agente faz sozinho: separa os que passaram de cinco dias e escreve o lembrete. Precisa do sim: mandar a mensagem. Ferramentas de hoje: a planilha e o e-mail.</p></details>
+<details><summary>Preciso saber programar para criar um módulo?</summary><p>Para um cadastro simples, o programa tem uma tela de criação de módulos. Para algo sob medida, a documentação manda usar um módulo existente como modelo e mexer no código. Aí a sua IA ajuda, mas alguém precisa conferir.</p></details>
+<details><summary>Os agentes já sabem trabalhar no projeto?</summary><p>O projeto traz instruções escritas para agentes, citando o Codex e o Claude Code. Elas dizem o que ler antes de mexer em qualquer coisa.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> antes de contratar, você escreve o que a pessoa vai fazer. O módulo é essa descrição de cargo, só que virou uma janela.</p>
+<p class="guarde"><span>Guarde isto</span> Um trabalho real primeiro. A tela vem depois.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">Onde ficam os dados e a IA?</h3>
+<p class="resposta">Na instalação comum, <b>os registros e a memória ficam no seu computador</b>. A IA depende da sua escolha: pode rodar na sua máquina ou num serviço da internet. No segundo caso, o que você manda para ela sai do computador.</p>
+</div><figure><img alt="Um cofre iluminado ligado por um cabo de luz a uma nuvem distante" height="505" loading="lazy" src="assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Mude onde a IA roda e veja o que sai</h4>
+<div class="ops" data-grupo role="group" aria-label="Onde a IA roda"><button type="button" data-ver="aqui">Na minha máquina</button><button type="button" data-ver="fora">Num serviço da internet</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="aqui"><h5>O pedido fica no computador</h5><p>É a opção que vem marcada no arquivo de exemplo. Usa o Ollama, um programa gratuito que roda IA no próprio computador e que você instala à parte. A resposta depende da força da máquina.</p></div>
+<div class="cx" data-caso="fora"><h5>O pedido vai para o serviço</h5><p>O código aceita Ollama Cloud, Anthropic e Groq. Você precisa de uma chave de acesso, e o serviço pode cobrar por uso. Leia as regras dele antes de mandar dado de cliente.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Saiba para onde vai o texto antes de cadastrar alguém</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>Antes de instalar: “Leia o arquivo de exemplo de configuração do BusinessOS e me diga qual IA vem marcada. Não mude nada.”</p></div><div><h5>Aparece</h5><p>A linha <code>AI_PROVIDER=ollama_local</code>, que quer dizer IA na sua máquina.</p></div><div><h5>Se der errado</h5><p>Isto mostra só o exemplo. O que vale é a configuração da sua instalação, no próximo pedido.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>Depois de instalar: “Descubra qual IA o servidor do BusinessOS está usando de verdade. Olhe o arquivo de configuração e também as variáveis deste computador. Diga se há chave de algum serviço, sem me mostrar as chaves.”</p></div><div><h5>Aparece</h5><p>O nome da IA. Se for de um serviço e a chave estiver lá, o que você escrever sai do computador.</p></div><div><h5>Se der errado</h5><p>Se a IA não souber dizer qual está em uso, não cadastre ninguém. Chame alguém técnico.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>A Lúcia instalou no computador dela e ligou a IA da Anthropic. Ela pede um resumo de um cliente. O texto sai da máquina?</p>
+<div class="ops"><button type="button" data-q="ok|Certo. O programa está no computador, mas a IA escolhida está na internet.">Sai, porque a IA é de um serviço</button><button type="button" data-q="O programa está lá, mas a IA não. O pedido viaja até o serviço.">Não sai, porque o programa está no computador</button><button type="button" data-q="Papéis controlam quem vê dentro do programa. Não mudam para onde vai o pedido da IA.">Só sai se ela for administradora</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>O que é a memória da empresa?</summary><p>É outro programa que vem junto, o Optimal Engine. Ele guarda documentos, decisões e fatos com a origem de cada um, para a pessoa ou o agente consultar. Cada instalação começa com a memória vazia.</p></details>
+<details><summary>Dá para ligar Google, Slack ou Notion?</summary><p>O código tem essas conexões, todas opcionais. Cada uma pede credenciais que você cria no serviço, e a partir daí há troca de dados com ele.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o arquivo está trancado na sua sala. Se você manda uma cópia para o contador resolver, essa cópia saiu da sala.</p>
+<p class="guarde"><span>Guarde isto</span> Programa no computador não é o mesmo que IA no computador.</p>
+</article>
+
+<div class="lado"><h3>As 3 perguntas lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Pergunta</th><th>Já vem</th><th>Fica por sua conta</th></tr></thead><tbody>
+<tr><th>1 · O que vem</th><td data-c="Já vem">Área de trabalho e 15 módulos ligados</td><td data-c="Fica por sua conta">Clientes, tarefas e todo o conteúdo</td></tr>
+<tr><th>2 · O que você monta</th><td data-c="Já vem">Uma tela para criar módulos e modelos no código</td><td data-c="Fica por sua conta">Escolher o trabalho, quem participa e quem decide</td></tr>
+<tr><th>3 · Onde ficam os dados</th><td data-c="Já vem">Registros e memória no computador</td><td data-c="Fica por sua conta">Escolher onde a IA roda e cuidar da cópia de segurança</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span class="q-n">1</span>Se ninguém testou, por que está aqui?</h3>
+<p class="sub">Porque a ideia vale o estudo e o código é aberto. Mas você precisa saber exatamente o que foi feito e o que não foi.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que o INEMA fez</h3>
+<ul class="lista sim">
+<li><div><strong>Leu a documentação e o código</strong><span>em 28/12/2026, para escrever este guia.</span></div></li>
+<li><div><strong>Fez uma cópia pública</strong><span>com aviso, crédito à Miosa, este guia e o texto nos três idiomas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que o INEMA não fez</h3>
+<ul class="lista">
+<li><div><strong>Instalar ou usar</strong><span>não sabemos dizer se funciona bem no dia a dia.</span></div></li>
+<li><div><strong>Conferir a segurança</strong><span>o que se diz aqui sobre proteção é o que a Miosa declara.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é a planta de uma casa que achamos boa. Lemos a planta e contamos o que há nela. Ninguém morou lá ainda.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span class="q-n">2</span>Posso pôr meus clientes de verdade?</h3>
+<p class="sub">Não no começo. Teste com nomes inventados até você saber que a cópia de segurança volta e que só vê os dados quem deve ver.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Antes de usar dado real</h3>
+<ul class="lista sim">
+<li><div><strong>Faça e recupere uma cópia</strong><span>cópia que nunca foi testada não conta.</span></div></li>
+<li><div><strong>Confirme onde a IA roda</strong><span>é a parte 3 deste guia.</span></div></li>
+<li><div><strong>Peça a opinião de alguém técnico</strong><span>principalmente se mais gente for usar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Sinais para parar</h3>
+<ul class="lista">
+<li><div><strong>Ninguém sabe onde os dados estão</strong><span>volte à parte 3 antes de cadastrar.</span></div></li>
+<li><div><strong>Só uma pessoa sabe arrumar</strong><span>a empresa não pode depender disso.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> você não muda a loja para um ponto novo sem antes testar a luz, a água e a fechadura.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que pode ser cobrado</h2>
+<p class="sub">O guia e o programa são grátis. Com a IA na sua máquina, não há cobrança por uso, mas você precisa de um computador que aguente. Se escolher uma IA da internet, o serviço pode cobrar por uso: confira o preço no site oficial. O pedido pronto deste guia usa o seu plano do Claude ou do ChatGPT.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">O Claude Code ou o Codex lê o projeto, explica, instala com o seu sim e ajuda a criar módulos. Gasta o limite de uso do seu plano.</p></div>
+<div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">A área de trabalho, os registros e a memória rodam no computador. A IA local também, se você instalar o Ollama.</p></div>
+<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Opcional. É a porta de entrada de um serviço da internet, com chave própria: Ollama Cloud, Anthropic ou Groq. Pode cobrar por uso.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td>Ler o projeto, planejar e instalar com você</td><td>🧠 Claude Code ou Codex</td><td>limite do seu plano</td><td>na sessão aberta</td></tr>
+<tr><td>Abrir janelas e guardar registros</td><td>⚙️ Programa</td><td>nada</td><td>não usa modelo</td></tr>
+<tr><td>Escolher onde a IA do BusinessOS roda</td><td>🙋 Você</td><td>nada</td><td><code>AI_PROVIDER</code></td></tr>
+<tr><td>Conversar com a IA na sua máquina</td><td>⚙️ Ollama</td><td>nada por uso</td><td><code>DEFAULT_MODEL</code></td></tr>
+<tr><td>Organizar e consultar a memória da empresa</td><td>⚙️ Ollama</td><td>nada por uso</td><td><code>OPTIMAL_GENERATE_MODEL</code></td></tr>
+<tr><td>Conversar com a IA da Anthropic (opcional)</td><td>🔌 API</td><td>cobrança por uso</td><td><code>ANTHROPIC_MODEL</code></td></tr>
+<tr><td>Conversar com a IA do Ollama Cloud (opcional)</td><td>🔌 API</td><td>conforme o serviço</td><td><code>OLLAMA_CLOUD_MODEL</code></td></tr>
+<tr><td>Conversar com a IA da Groq (opcional)</td><td>🔌 API</td><td>conforme o serviço</td><td><code>GROQ_MODEL</code></td></tr>
+</table>
+<p class="sub">Esses nomes ficam no arquivo de configuração do servidor, em <code>desktop/backend-go/.env</code>. A exceção é <code>OPTIMAL_GENERATE_MODEL</code>, que é do programa da memória, o Optimal Engine, e se troca na configuração dele.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<p class="sub"><strong>A instalação é para quem já mexe com programação</strong>, ou tem alguém assim por perto. Para só planejar, basta a <a href="#parte-2">parte 2</a>.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador para teste</strong><span>as instruções da Miosa são para Mac. Há ajustes para Linux no código. O INEMA não testou em nenhum sistema.</span></div></li>
+<li><div><strong>Seis programas de base</strong><span>Node, Go, Elixir, PostgreSQL, Redis e Python. São as peças que fazem o sistema funcionar, e a sua IA confere quais faltam.</span></div></li>
+<li><div><strong>Claude Code ou Codex</strong><span>IAs que leem arquivos e rodam programas no seu computador, pedindo licença.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Um sistema pronto para usar amanhã</strong><span>ele vem vazio e precisa ser montado.</span></div></li>
+<li><div><strong>Telas em português</strong><span>os nomes que vimos no código estão em inglês.</span></div></li>
+<li><div><strong>Suporte do INEMA para erros do programa</strong><span>quem desenvolve é a Miosa.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você montar o sistema da sua empresa, com pessoas e agentes de IA na mesma tela. Para isso, você recebe tudo o que está na lista abaixo. É grátis e fica num repositório só, uma pasta pública na internet.</p>
+<div class="duas">
+<div class="bloco"><h3>O programa da Miosa</h3><ul class="lista sim">
+<li><div><strong>Área de trabalho</strong><span>abre cada parte da empresa numa janela.</span></div></li>
+<li><div><strong>Módulos</strong><span>38 no código, 15 já ligados num espaço novo.</span></div></li>
+<li><div><strong>Criador de módulos</strong><span>monta a janela que falta no seu negócio.</span></div></li>
+<li><div><strong>Memória da empresa</strong><span>guarda o que se sabe, com a origem, para pessoas e agentes.</span></div></li>
+<li><div><strong>Pessoas e papéis</strong><span>separa quem administra de quem só participa.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
+<li><div><strong>Instalador guiado</strong><span>confere o que falta e prepara a primeira abertura.</span></div></li>
+<li><div><strong>Instruções para agentes</strong><span>dizem à sua IA o que ler antes de mexer.</span></div></li>
+<li><div><strong>Documentação e testes da Miosa</strong><span>em inglês, para quem vai alterar o código.</span></div></li>
+<li><div><strong>Este guia e o pedido pronto</strong><span>feitos pelo INEMA, em português, inglês e espanhol.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Pegue o kit</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta vazia, num computador de teste.</p></li>
+<li><p>Cole o pedido. A IA explica a base e ajuda você a planejar a primeira janela, <a href="#parte-2">como na parte 2</a>.</p></li>
+<li><p>Só diga sim para instalar quando o plano fizer sentido.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/BusinessOS (README.md, AGENTS.md e docs/development/DEVELOPER_QUICKSTART.md). É uma base aberta da Miosa que o INEMA ainda não testou.
+1. Me explique em linguagem simples o que ela já traz, o que vem vazio e o que ela não faz.
+2. Me ajude a planejar um módulo só para a minha empresa. Uma pergunta por vez: que trabalho é, quem participa, o que fica guardado, quem decide e que ferramentas já uso. Depois escreva a ficha.
+3. Me diga se este computador tem o que a instalação pede e o que falta. Não instale nem mude nada antes do meu sim.
+4. Com o meu sim: baixe numa pasta de teste, siga a instalação do README e confira se tudo subiu. Se algo falhar, me mostre o erro real, sem dizer que funcionou.
+5. Confirme que a IA está configurada para rodar na minha máquina e me avise antes de usar qualquer serviço pago ou chave.
+Use só dados inventados. Não cadastre cliente de verdade.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia as <a href="#jeitos">3 perguntas</a> e faça a ficha da parte 2.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O INEMA não oferece instalador pronto. O repositório é <a href="https://github.com/inematds/BusinessOS" target="_blank" rel="noopener">github.com/inematds/BusinessOS</a>, cópia do <a href="https://github.com/Miosa-osa/BusinessOS" target="_blank" rel="noopener">original da Miosa</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/BusinessOS/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que contamos no código, e o que ainda falta medir</h2>
+<div class="numeros">
+<div class="numero"><b>38</b><span>módulos na lista do programa.</span></div>
+<div class="numero"><b>15</b><span>deles vêm ligados num espaço novo.</span></div>
+<div class="numero"><b>4</b><span>opções de IA aceitas: uma na sua máquina e três na internet.</span></div>
+<div class="numero"><b>0</b><span>instalações feitas pelo INEMA até 28/12/2026.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Contagem feita em 28/12/2026 no código da cópia do INEMA. As telas são da Miosa. Não medimos velocidade, segurança nem facilidade de uso.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Para planejar, não. Para instalar e mudar o programa, é preciso ter prática ou alguém técnico por perto. A IA ajuda, mas não substitui essa conferência.</p></details>
+<details><summary>Quem fez o BusinessOS?</summary><p>A Miosa. O INEMA fez uma cópia do projeto aberto e acrescentou o aviso e este guia. Não há parceria nem selo oficial.</p></details>
+<details><summary>Posso usar na minha empresa ou mudar o código?</summary><p>A licença Apache 2.0 permite usar, mudar e distribuir, inclusive para fins comerciais, mantendo os avisos de autoria. Ela não dá garantia de funcionamento.</p></details>
+<details><summary>Funciona no celular?</summary><p>Não encontramos aplicativo de celular no projeto. O caminho descrito é o computador.</p></details>
+<details><summary>O INEMA vai testar?</summary><p>Está na lista, sem data. Quando houver teste, o resultado entra nesta página, com o que deu certo e o que deu errado.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Se a sua empresa coubesse numa tela, qual janela você abriria primeiro?</h2>
+<p>O guia e o kit do BusinessOS são grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="#parte-2">Planejar a primeira janela</a> · <a href="https://github.com/inematds/BusinessOS" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>BusinessOS · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/BusinessOS" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Próximo: ", "voltar": "Voltar: ", "pegar": "Pegar o kit", "ainda": "Ainda não. "};
+(function(){
+  var K='BusinessOS-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>
