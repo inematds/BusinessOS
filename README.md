@@ -1,5 +1,14 @@
 # BusinessOS
 
+> **🇧🇷 Aviso do INEMA: isto é uma base, não um sistema pronto.**
+> Este é um fork do projeto aberto [Miosa-osa/BusinessOS](https://github.com/Miosa-osa/BusinessOS), criado pela Miosa (licença Apache 2.0).
+> **O INEMA ainda não instalou nem testou.** O sistema vem vazio, e a instalação pede Node, Go, Elixir, PostgreSQL, Redis e Python.
+> Use como referência e ponto de partida. A única mudança em relação ao original é este aviso; o texto abaixo é da Miosa.
+>
+> **🇺🇸 INEMA note:** this is a fork of Miosa's open-source project, shared as a starting point. INEMA has not installed or tested it yet. This notice is the only change from the original.
+>
+> **🇪🇸 Aviso de INEMA:** este es un fork del proyecto abierto de Miosa, compartido como base. INEMA todavía no lo ha instalado ni probado. Este aviso es el único cambio respecto al original.
+
 **Give your business and its agents a place to work.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
